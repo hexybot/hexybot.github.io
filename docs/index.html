@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HexyBot — Code review for Git and GitHub</title>
+  <meta name="description" content="Check staged changes offline, review a pull request with your own model, and see exactly which line to fix. Try HexyBot with Git and Node.js.">
+  <meta name="theme-color" content="#fffcf3">
+  <meta property="og:title" content="HexyBot — Catch bugs before you commit">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Review staged changes and pull requests with your own model. Start with an offline check.">
+  <meta property="og:image" content="https://hexybot.github.io/assets/preview.png">
+  <meta property="og:image:alt" content="HexyBot, a little yellow robot bee following a Git branch">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><path d="M6 3v12m12-6c0 5-4 8-9 8"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path d="M20 1C18 14 14 18 1 20c13 2 17 6 19 19 2-13 6-17 19-19C26 18 22 14 20 1Z"/></symbol>
+  </svg>
+  <header class="wrap mast">
+    <a class="brand" href="#main"><img src="assets/icon.png" alt="" width="48" height="48">HexyBot</a>
+    <nav aria-label="Main">
+      <a href="#workflow">How it works</a>
+      <a href="#start">Quickstart</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/hexybot/hexybot/blob/main/docs/review.md">Docs <svg class="icon"><use href="#external"/></svg></a>
+    </nav>
+    <a class="github" href="https://github.com/hexybot/hexybot">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.1-3.4 0 0 1-.3 3.4 1.3a11.7 11.7 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.8.3 3.1.2 3.4a4.8 4.8 0 0 1 1.2 3.5c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      GitHub <svg class="icon"><use href="#external"/></svg>
+    </a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="pitch">
+        <div class="kicker"><svg class="icon"><use href="#branch"/></svg> Code review for Git &amp; GitHub</div>
+        <h1 id="headline">Catch bugs<br>before you<br><span>commit.<svg viewBox="0 0 350 23" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q142 -8 345 9Q352 13 345 17Q193 10 9 23Q0 23 3 14Z"/></svg></span></h1>
+        <p>HexyBot checks staged changes offline and reviews pull requests with your own model. See the exact line, the problem and a suggested fix.</p>
+        <div class="actions">
+          <a class="button primary" href="#start"><svg class="icon"><use href="#terminal"/></svg>Get started</a>
+          <a class="more" href="#workflow">How it works <svg class="icon"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="illustration">
+        <svg class="flight" viewBox="0 0 570 220" aria-hidden="true">
+          <path d="M-4 111C44 54 113 35 146 80c28 37-26 64-42 30C77 54 200 18 275 91" stroke="#17223b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 9" fill="none"/>
+          <use href="#spark" x="180" y="103" width="36" height="36" fill="#ffce26"/>
+          <use href="#spark" x="457" y="54" width="44" height="44" fill="#8af2bd"/>
+          <use href="#spark" x="505" y="109" width="22" height="22" fill="#ffce26"/>
+          <path d="M380 35l7-22m11 33 20-20m-6 36 20-5" stroke="#0a112a" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <img class="bee" src="assets/hexy.webp" width="560" height="560" alt="" fetchpriority="high">
+        <section class="example" aria-label="Interactive example of an offline review">
+          <div class="file"><span class="js">JS</span> scores.js <span class="offline"><i></i> Offline scan</span></div>
+          <div id="result" aria-live="polite" aria-atomic="true">
+            <div id="before">
+              <div class="source"><span>1</span><b>+</b><code><strong>const</strong> scores = [<em>2, 10</em>].<i>sort</i>()</code></div>
+              <div class="note">
+                <div class="author"><img src="assets/icon.png" width="34" height="34" alt="">HexyBot <span>line 1</span></div>
+                <h2>10 comes before 2 here.</h2>
+                <p>JavaScript sorts numbers as text by default. Pass a comparator to sort by value.</p>
+                <code class="fix">.sort((a, b) =&gt; a - b)</code>
+              </div>
+            </div>
+            <div id="after" hidden>
+              <div class="source"><span>1</span><b>+</b><code><strong>const</strong> scores = [<em>2, 10</em>].<i>sort</i>((a, b) =&gt; a - b)</code></div>
+              <div class="note">
+                <div class="author"><img src="assets/icon.png" width="34" height="34" alt="">HexyBot <span>line 1</span></div>
+                <h2>Now 2 comes before 10.</h2>
+                <p>The comparator sorts by numeric value. The offline check returns no findings for this line.</p>
+                <code class="fix">[2, 10]</code>
+              </div>
+            </div>
+          </div>
+          <div class="demo-bottom">
+            <span id="status"><i></i> 1 finding</span>
+            <button hidden id="apply" type="button" aria-controls="result"><span>Try the fix</span> <svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="workflow" id="workflow" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="kicker">How it works</div>
+        <h2 id="steps-title">From diff to decision.</h2>
+        <ol class="steps">
+          <li>
+            <svg class="art" viewBox="0 0 90 76" aria-hidden="true"><path fill="#ffcd23" d="M20 5h37l15 16v44H20z"/><path fill="#fff" d="M12 10h37l15 16v45H12z"/><path d="M49 10v17h15M21 34h21M21 45h11M21 56h17"/><circle cx="61" cy="47" r="16" fill="#a1f2ca"/><path d="m73 59 12 12M55 47h12m-6-6v12"/></svg>
+            <h3>Preview your patch</h3>
+            <p>Stage a change and inspect the exact hunks HexyBot selected. See which files it skipped before sharing any code.</p>
+            <a href="https://github.com/hexybot/hexybot/blob/main/docs/quality.md">Offline checks <svg class="icon"><use href="#arrow"/></svg></a>
+          </li>
+          <li>
+            <svg class="art" viewBox="0 0 90 76" aria-hidden="true"><path d="M45 19v36m0-19H16V23m29 13h29V23"/><circle cx="16" cy="15" r="10" fill="#ffcd23"/><circle cx="45" cy="15" r="10" fill="#fff"/><circle cx="74" cy="15" r="10" fill="#a1f2ca"/><path d="M16 47h58v24H16z" fill="#fff"/><path d="m25 54 6 5-6 5m11 0h9m9-5h10"/></svg>
+            <h3>Pick a reviewer</h3>
+            <p>Stay offline for common JavaScript and TypeScript mistakes. For a second opinion, send the patch to a model you choose.</p>
+            <a href="https://github.com/hexybot/hexybot/blob/main/docs/review.md#pick-a-provider">Model setup <svg class="icon"><use href="#arrow"/></svg></a>
+          </li>
+          <li>
+            <svg class="art" viewBox="0 0 90 76" aria-hidden="true"><path d="M20 7h63v45H68l-8 10V52H20Z" fill="#ffcd23"/><path d="M6 17h64v42H33L19 71V59H6Z" fill="#fff"/><path d="m17 33 5 5 9-10m7 5h21M17 48h33"/><circle cx="70" cy="56" r="15" fill="#a1f2ca"/><path d="m63 56 5 5 9-10"/></svg>
+            <h3>Check each finding</h3>
+            <p>Follow a suggestion back to the line you added. On GitHub, HexyBot rechecks the diff before posting. Your team decides what to merge.</p>
+            <a href="https://github.com/hexybot/hexybot/blob/main/docs/review.md#install-in-a-github-repository">GitHub setup <svg class="icon"><use href="#arrow"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="wrap split">
+        <div>
+          <div class="kicker">Quickstart</div>
+          <h2 id="start-title">Run your first<br>local check.</h2>
+          <p>Start with Git, Node.js 24 and npm on macOS or Linux. Once built, both checks run offline without an API key.</p>
+          <a class="more" href="https://github.com/hexybot/hexybot/blob/main/docs/review.md#build-once">All installation options <svg class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="commands">
+          <div class="cmd"><h3>1. Build the CLI</h3><button type="button" class="copy" aria-label="Copy build commands" aria-controls="build-commands" hidden><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
+          <pre tabindex="0"><code id="build-commands">git clone https://github.com/hexybot/hexybot.git
+cd hexybot
+npm ci --ignore-scripts
+npm run build
+export HEXYBOT="$PWD/dist/cli.js"</code></pre>
+          <div class="cmd"><h3>2. Check a staged change</h3><button type="button" class="copy" aria-label="Copy check commands" aria-controls="check-commands" hidden><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
+          <p>In the same shell, switch to your project and stage a change with Git. Then run both commands.</p>
+          <pre tabindex="0"><code id="check-commands">node "$HEXYBOT" review --staged --dry-run
+node "$HEXYBOT" analyze --staged</code></pre>
+          <p>The preview shows your patch. Look for <code>findings</code> and <code>coverage.skipped</code> in the JSON report.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split questions" id="faq" aria-labelledby="faq-title">
+      <div>
+        <div class="kicker">FAQ</div>
+        <h2 id="faq-title">Before you push.</h2>
+      </div>
+      <div>
+        <details><summary>Does my code leave my machine?</summary><p>The staged preview and built-in analysis run locally. Model reviews send selected patches and context to the provider you choose. Check the preview for sensitive data and keep it out of public logs.</p></details>
+        <details><summary>Can my team self-host HexyBot?</summary><p>Yes. You can run the CLI, use GitHub Actions for reviews, or try the <a href="https://github.com/hexybot/hexybot/blob/main/docs/gateway.md">experimental GitHub App gateway</a> on your own server. Model calls and runner time may cost money.</p></details>
+        <details><summary>Can I use it in a commercial project?</summary><p>Yes. Teams can use it internally and sell the software they build with it. Forks must keep HexyBot branding and attribution. Reselling HexyBot or including its features in a paid platform requires separate written permission. See the <a href="https://github.com/hexybot/hexybot/blob/main/docs/licensing.md">license examples</a>.</p></details>
+        <details><summary>Can it change my code?</summary><p>A review only suggests changes. The separate <a href="https://github.com/hexybot/hexybot/blob/main/docs/drafts.md">draft workflow</a> can turn an approved issue into a patch. By default, the project checks must pass on both the original and proposed code before HexyBot opens a draft PR.</p></details>
+        <details><summary>How can I help?</summary><p>Send a small synthetic example of a missed bug or false alarm. Read the <a href="https://github.com/hexybot/hexybot/blob/main/CONTRIBUTING.md">contribution guide</a> or <a href="https://github.com/hexybot/hexybot/security/advisories/new">report a vulnerability privately</a>.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#main"><img src="assets/icon.png" alt="" width="42" height="42">HexyBot</a>
+    <a href="https://github.com/hexybot/hexybot">GitHub</a>
+    <a href="https://github.com/hexybot/hexybot/tree/main/docs">Docs</a>
+    <a href="https://github.com/hexybot/hexybot/blob/main/ROADMAP.md">Roadmap</a>
+    <a href="https://github.com/hexybot/hexybot/blob/main/LICENSE">Community License</a>
+    <a href="https://github.com/hexybot/hexybot.github.io">Site source</a>
+  </footer>
+</body>
+</html>
