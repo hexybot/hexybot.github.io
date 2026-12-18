@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "check": "node --check docs/site.js && node --test",
-    "test": "node --test"
+    "test": "node --test",
+    "check:live": "node scripts/check-live.js"
   },
   "engines": { "node": "24.x" }
 }
