@@ -54,3 +54,10 @@ test("the home page links to published GitHub guides and keeps the cloud disclos
   const hero = page.match(/<div class="pitch">([\s\S]*?)<div class="illustration">/)?.[1] ?? "";
   assert.match(hero, /<a\b[^>]*href="https:\/\/hexybot\.savage-apps\.workers\.dev\/">Cloud preview<\/a>[^<]*· Plans from \$19\/month · Stripe test mode · No charges/);
 });
+
+test("the footer identifies the license of the public HexyBot project", () => {
+  const page = read("index.html");
+  assert.match(page, /href="https:\/\/github\.com\/hexybot\/hexybot\/blob\/main\/LICENSE">Software license \(AGPL-3\.0-only\)<\/a>/);
+  assert.ok(page.includes('href="https://github.com/hexybot/hexybot.github.io/blob/main/LICENSE">Website license (HexyBot Community License)</a>'));
+  assert.doesNotMatch(page, /requires separate written permission/);
+});
