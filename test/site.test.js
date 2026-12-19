@@ -57,6 +57,7 @@ test("the home page links to published GitHub guides and keeps the cloud disclos
 
 test("the footer identifies the license of the public HexyBot project", () => {
   const page = read("index.html");
-  assert.match(page, /href="https:\/\/github\.com\/hexybot\/hexybot\/blob\/main\/LICENSE">AGPL-3\.0-only<\/a>/);
+  assert.match(page, /href="https:\/\/github\.com\/hexybot\/hexybot\/blob\/main\/LICENSE">Software license \(AGPL-3\.0-only\)<\/a>/);
+  assert.ok(page.includes('href="https://github.com/hexybot/hexybot.github.io/blob/main/LICENSE">Website license</a>'));
   assert.doesNotMatch(page, /requires separate written permission/);
 });
