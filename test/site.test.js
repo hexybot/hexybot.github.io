@@ -42,3 +42,10 @@ test("the first run stays local and needs no provider key", () => {
   assert.match(page, /analyze --staged/);
   assert.doesNotMatch(page, /<script[^>]*src="(?:https?:)?\/\//i);
 });
+
+test("hosted preview is primary and local setup stays accessible", () => {
+  const page = read("index.html");
+  assert.match(page, /class="button primary" href="https:\/\/hexybot\.savage-apps\.workers\.dev\/"/);
+  assert.match(page, /Stripe test mode/);
+  assert.match(page, /href="#start">Self-host/);
+});

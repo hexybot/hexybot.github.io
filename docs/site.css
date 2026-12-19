@@ -212,3 +212,4 @@ footer .brand {margin-right: auto; font-size: 27px}
   :root {scroll-behavior: auto}
   * {transition: none !important}
 }
+.preview-note {display: block; margin-top: 20px; color: var(--sub); line-height: 1.5}
