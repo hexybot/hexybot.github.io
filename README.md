@@ -6,7 +6,7 @@
 [Report a site issue][issue]
 
 Try a one-line sorting bug, copy the CLI commands or find the right review
-setup for your team. The interactive example uses a fixed snippet. It runs
+or draft setup for your team. The interactive example uses a fixed snippet. It runs
 in the page without reading a repository or calling a model.
 
 ## Edit and check

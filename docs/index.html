@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HexyBot — Code review for Git and GitHub</title>
-  <meta name="description" content="Check staged changes offline, review a pull request with your own model, and see exactly which line to fix. Try HexyBot with Git and Node.js.">
+  <title>HexyBot — Your engineering teammate for GitHub</title>
+  <meta name="description" content="Review code with your own model, turn approved GitHub issues into verified draft PRs, and see what needs attention.">
   <meta name="theme-color" content="#fffcf3">
-  <meta property="og:title" content="HexyBot — Catch bugs before you commit">
+  <meta property="og:title" content="HexyBot — From code review to verified draft PRs">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Review staged changes and pull requests with your own model. Start with an offline check.">
+  <meta property="og:description" content="Start with an offline check. Use your own model for reviews and approved GitHub drafts.">
   <meta property="og:image" content="https://hexybot.github.io/assets/preview.png">
   <meta property="og:image:alt" content="HexyBot, a little yellow robot bee following a Git branch">
   <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
     <a class="brand" href="#main"><img src="assets/icon.png" alt="" width="48" height="48">HexyBot</a>
     <nav aria-label="Main">
       <a href="#workflow">How it works</a>
-      <a href="https://hexybot.savage-apps.workers.dev/">Cloud pricing</a>
+      <a href="https://hexybot.savage-apps.workers.dev/">Cloud preview</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/hexybot/hexybot/blob/main/docs/review.md">Docs <svg class="icon"><use href="#external"/></svg></a>
     </nav>
@@ -44,14 +44,14 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="pitch">
-        <div class="kicker"><svg class="icon"><use href="#branch"/></svg> Code review for Git &amp; GitHub</div>
-        <h1 id="headline">Catch bugs<br>before you<br><span>commit.<svg viewBox="0 0 350 23" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q142 -8 345 9Q352 13 345 17Q193 10 9 23Q0 23 3 14Z"/></svg></span></h1>
-        <p>HexyBot checks staged changes offline and reviews pull requests with your own model. See the exact line, the problem and a suggested fix.</p>
+        <div class="kicker"><svg class="icon"><use href="#branch"/></svg> Self-hosted engineering teammate</div>
+        <h1 id="headline">From issue<br>to verified<br><span>draft.<svg viewBox="0 0 350 23" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q142 -8 345 9Q352 13 345 17Q193 10 9 23Q0 23 3 14Z"/></svg></span></h1>
+        <p>Review code with your own model, turn an approved GitHub issue into a tested draft, and see what needs your attention before merge.</p>
         <div class="actions">
-          <a class="button primary" href="https://hexybot.savage-apps.workers.dev/">Preview Cloud <svg class="icon"><use href="#external"/></svg></a>
-          <a class="more" href="#start">Self-host <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button primary" href="#start">Get started <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="more" href="#workflow">See the workflow <svg class="icon"><use href="#arrow"/></svg></a>
         </div>
-        <small class="preview-note">Cloud plans from $19/month · Stripe test mode · No charges</small>
+        <small class="preview-note">Start offline. Try GitHub automation in a disposable repository.</small>
       </div>
       <div class="illustration">
         <svg class="flight" viewBox="0 0 570 220" aria-hidden="true">
@@ -94,25 +94,25 @@
     <section class="workflow" id="workflow" aria-labelledby="steps-title">
       <div class="wrap">
         <div class="kicker">How it works</div>
-        <h2 id="steps-title">From diff to decision.</h2>
+        <h2 id="steps-title">From review to handoff.</h2>
         <ol class="steps">
           <li>
             <svg class="art" viewBox="0 0 90 76" aria-hidden="true"><path fill="#ffcd23" d="M20 5h37l15 16v44H20z"/><path fill="#fff" d="M12 10h37l15 16v45H12z"/><path d="M49 10v17h15M21 34h21M21 45h11M21 56h17"/><circle cx="61" cy="47" r="16" fill="#a1f2ca"/><path d="m73 59 12 12M55 47h12m-6-6v12"/></svg>
-            <h3>Preview your patch</h3>
-            <p>Stage a change and inspect the exact hunks HexyBot selected. See which files it skipped before sharing any code.</p>
+            <h3>Review a change</h3>
+            <p>Inspect staged changes offline or review a pull request with a model you choose.</p>
             <a href="https://github.com/hexybot/hexybot/blob/main/docs/quality.md">Offline checks <svg class="icon"><use href="#arrow"/></svg></a>
           </li>
           <li>
             <svg class="art" viewBox="0 0 90 76" aria-hidden="true"><path d="M45 19v36m0-19H16V23m29 13h29V23"/><circle cx="16" cy="15" r="10" fill="#ffcd23"/><circle cx="45" cy="15" r="10" fill="#fff"/><circle cx="74" cy="15" r="10" fill="#a1f2ca"/><path d="M16 47h58v24H16z" fill="#fff"/><path d="m25 54 6 5-6 5m11 0h9m9-5h10"/></svg>
-            <h3>Pick a reviewer</h3>
-            <p>Stay offline for common JavaScript and TypeScript mistakes. For a second opinion, send the patch to a model you choose.</p>
-            <a href="https://github.com/hexybot/hexybot/blob/main/docs/review.md#pick-a-provider">Model setup <svg class="icon"><use href="#arrow"/></svg></a>
+            <h3>Approve a draft</h3>
+            <p>Review the issue, allowed files and checks. HexyBot runs the configured verification before it opens a draft PR.</p>
+            <a href="https://github.com/hexybot/hexybot/blob/main/docs/drafts.md">Verified drafts <svg class="icon"><use href="#arrow"/></svg></a>
           </li>
           <li>
             <svg class="art" viewBox="0 0 90 76" aria-hidden="true"><path d="M20 7h63v45H68l-8 10V52H20Z" fill="#ffcd23"/><path d="M6 17h64v42H33L19 71V59H6Z" fill="#fff"/><path d="m17 33 5 5 9-10m7 5h21M17 48h33"/><circle cx="70" cy="56" r="15" fill="#a1f2ca"/><path d="m63 56 5 5 9-10"/></svg>
-            <h3>Check each finding</h3>
-            <p>Follow a suggestion back to the line you added. On GitHub, HexyBot rechecks the diff before posting. Your team decides what to merge.</p>
-            <a href="https://github.com/hexybot/hexybot/blob/main/docs/review.md#install-in-a-github-repository">GitHub setup <svg class="icon"><use href="#arrow"/></svg></a>
+            <h3>See the next decision</h3>
+            <p>Follow checks and reviews on the current PR revision. The workflow reports what is waiting and leaves the merge decision with your team.</p>
+            <a href="https://github.com/hexybot/hexybot/blob/main/docs/handoff.md">Handoff pilot <svg class="icon"><use href="#arrow"/></svg></a>
           </li>
         </ol>
       </div>
@@ -143,12 +143,13 @@ node "$HEXYBOT" analyze --staged</code></pre>
     <section class="wrap split questions" id="faq" aria-labelledby="faq-title">
       <div>
         <div class="kicker">FAQ</div>
-        <h2 id="faq-title">Before you push.</h2>
+        <h2 id="faq-title">Before you install.</h2>
       </div>
       <div>
         <details><summary>Does my code leave my machine?</summary><p>The staged preview and built-in analysis run locally. Model reviews send selected patches and context to the provider you choose. Check the preview for sensitive data and keep it out of public logs.</p></details>
         <details><summary>Can my team self-host HexyBot?</summary><p>Yes. You can run the CLI, use GitHub Actions for reviews, or try the <a href="https://github.com/hexybot/hexybot/blob/main/docs/gateway.md">experimental GitHub App gateway</a> on your own server. Model calls and runner time may cost money.</p></details>
         <details><summary>Can I use it in a commercial project?</summary><p>Yes. Teams can use it internally and sell the software they build with it. Forks must keep HexyBot branding and attribution. Reselling HexyBot or including its features in a paid platform requires separate written permission. See the <a href="https://github.com/hexybot/hexybot/blob/main/docs/licensing.md">license examples</a>.</p></details>
+        <details><summary>How do I try GitHub automation?</summary><p>Start in a disposable repository, check the workflow pins and confirm which capabilities work with your setup. Follow the <a href="https://github.com/hexybot/hexybot/blob/main/docs/readiness.md">pilot readiness guide</a>.</p></details>
         <details><summary>Can it change my code?</summary><p>A review only suggests changes. The separate <a href="https://github.com/hexybot/hexybot/blob/main/docs/drafts.md">draft workflow</a> can turn an approved issue into a patch. By default, the project checks must pass on both the original and proposed code before HexyBot opens a draft PR.</p></details>
         <details><summary>How can I help?</summary><p>Send a small synthetic example of a missed bug or false alarm. Read the <a href="https://github.com/hexybot/hexybot/blob/main/CONTRIBUTING.md">contribution guide</a> or <a href="https://github.com/hexybot/hexybot/security/advisories/new">report a vulnerability privately</a>.</p></details>
       </div>

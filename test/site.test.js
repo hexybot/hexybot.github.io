@@ -43,9 +43,10 @@ test("the first run stays local and needs no provider key", () => {
   assert.doesNotMatch(page, /<script[^>]*src="(?:https?:)?\/\//i);
 });
 
-test("hosted preview is primary and local setup stays accessible", () => {
+test("the home page leads with GitHub handoff and keeps setup and cloud preview accessible", () => {
   const page = read("index.html");
-  assert.match(page, /class="button primary" href="https:\/\/hexybot\.savage-apps\.workers\.dev\/"/);
-  assert.match(page, /Stripe test mode/);
-  assert.match(page, /href="#start">Self-host/);
+  assert.ok(page.includes('class="button primary" href="#start"'));
+  assert.ok(page.includes('docs/handoff.md'));
+  assert.ok(page.includes('docs/readiness.md'));
+  assert.ok(page.includes('href="https://hexybot.savage-apps.workers.dev/"'));
 });
