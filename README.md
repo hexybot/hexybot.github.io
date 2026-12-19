@@ -29,6 +29,14 @@ check its contents. Expand the FAQ with the keyboard. Check narrow and wide
 layouts. Use synthetic examples and match the commands to the
 [public CLI][repo]. Report security issues [privately][security].
 
+The Site checks workflow also runs axe in Chromium at mobile and desktop
+widths and tests the demo with the keyboard. To run that check locally:
+
+```sh
+npm exec -- playwright install chromium
+npm run check:accessibility
+```
+
 ## Publish
 
 GitHub Pages serves `/docs` from `main`. A push to `main` publishes
