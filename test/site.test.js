@@ -43,9 +43,14 @@ test("the first run stays local and needs no provider key", () => {
   assert.doesNotMatch(page, /<script[^>]*src="(?:https?:)?\/\//i);
 });
 
-test("hosted preview is primary and local setup stays accessible", () => {
+test("the home page links to published GitHub guides and keeps the cloud disclosure by its hero link", () => {
   const page = read("index.html");
-  assert.match(page, /class="button primary" href="https:\/\/hexybot\.savage-apps\.workers\.dev\/"/);
-  assert.match(page, /Stripe test mode/);
-  assert.match(page, /href="#start">Self-host/);
+  const links = [...page.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]);
+  const docs = "https://github.com/hexybot/hexybot/blob/main/docs/";
+  assert.ok(page.includes('class="button primary" href="#start"'));
+  for (const guide of ["drafts.md", "scenarios.md#follow-another-reviewer", "readiness.md"]) {
+    assert.ok(links.includes(docs + guide), guide);
+  }
+  const hero = page.match(/<div class="pitch">([\s\S]*?)<div class="illustration">/)?.[1] ?? "";
+  assert.match(hero, /<a\b[^>]*href="https:\/\/hexybot\.savage-apps\.workers\.dev\/">Cloud preview<\/a>[^<]*· Plans from \$19\/month · Stripe test mode · No charges/);
 });
