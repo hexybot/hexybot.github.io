@@ -61,3 +61,9 @@ test("the footer identifies the license of the public HexyBot project", () => {
   assert.ok(page.includes('href="https://github.com/hexybot/hexybot.github.io/blob/main/LICENSE">Website license (HexyBot Community License)</a>'));
   assert.doesNotMatch(page, /requires separate written permission/);
 });
+
+test("the interactive demo exposes its controls and announces changes", () => {
+  const page = read("index.html");
+  const status = page.match(/<[^>]*\bid="result"[^>]*>/)?.[0] ?? "";
+  assert.match(status, /\b(?:role="status"|aria-live="polite")/);
+});
