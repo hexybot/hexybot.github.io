@@ -52,7 +52,7 @@ test("the home page links to published GitHub guides and keeps the cloud disclos
     assert.ok(links.includes(docs + guide), guide);
   }
   const hero = page.match(/<div class="pitch">([\s\S]*?)<div class="illustration">/)?.[1] ?? "";
-  assert.match(hero, /<a\b[^>]*href="https:\/\/hexybot\.savage-apps\.workers\.dev\/">Cloud preview<\/a>[^<]*· Plans from \$19\/month · Stripe test mode · No charges/);
+  assert.match(hero, /<a\b[^>]*href="https:\/\/hexybot\.savage-apps\.workers\.dev\/">Cloud preview<\/a>[^<]*· Free during rollout/);
 });
 
 test("the footer identifies the license of the public HexyBot project", () => {
